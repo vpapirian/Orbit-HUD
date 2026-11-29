@@ -1,9 +1,9 @@
 package com.vpapirian.orbithud.hud.modules;
 
+import com.vpapirian.orbithud.render.UiFont;
 import com.vpapirian.orbithud.hud.ColorUtil;
 import com.vpapirian.orbithud.hud.HudModule;
 import com.vpapirian.orbithud.mixin.BossBarHudAccessor;
-import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.hud.ClientBossBar;
 import net.minecraft.entity.boss.BossBar;
@@ -44,8 +44,7 @@ public class BossBarModule extends HudModule {
 	}
 
 	private void drawBar(DrawContext ctx, int y, String name, float percent, BossBar.Color bossColor) {
-		TextRenderer tr = mc.textRenderer;
-		ctx.drawText(tr, name, (W - tr.getWidth(name)) / 2, y, color(), true);
+		UiFont.hud(ctx, name, (W - UiFont.hudWidth(name)) / 2, y, color(), true);
 
 		int fill = color();
 		if (flag("Use boss colors")) {
@@ -54,7 +53,7 @@ public class BossBarModule extends HudModule {
 			if (rgb != null) fill = 0xFF000000 | rgb;
 		}
 		int barY = y + 10;
-		ctx.fill(0, barY, W, barY + 5, ColorUtil.withAlpha(backgroundColor, Math.max(0x90, ColorUtil.channel(backgroundColor, 24))));
-		ctx.fill(0, barY, Math.round(W * percent), barY + 5, fill);
+		box(ctx, 0, barY, W, 5, ColorUtil.withAlpha(backgroundColor, Math.max(0x90, ColorUtil.channel(backgroundColor, 24))));
+		box(ctx, 0, barY, Math.round(W * percent), 5, fill);
 	}
 }

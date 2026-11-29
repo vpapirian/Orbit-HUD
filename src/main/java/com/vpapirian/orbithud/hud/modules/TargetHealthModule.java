@@ -1,8 +1,8 @@
 package com.vpapirian.orbithud.hud.modules;
 
+import com.vpapirian.orbithud.render.UiFont;
 import com.vpapirian.orbithud.hud.ColorUtil;
 import com.vpapirian.orbithud.hud.HudModule;
-import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
@@ -49,18 +49,17 @@ public class TargetHealthModule extends HudModule {
 		float absorption = t == null ? 0f : t.getAbsorptionAmount();
 		float frac = hp / max;
 
-		TextRenderer tr = mc.textRenderer;
-		ctx.fill(0, 0, width, height, backgroundColor);
+		box(ctx, 0, 0, width, height, backgroundColor);
 
 		String hpText = String.format("%.1f ❤", hp + absorption);
 		int hpColor = flag("Health gradient") ? ColorUtil.health(frac) : color();
-		int nameMax = width - 10 - tr.getWidth(hpText) - 4;
-		ctx.drawText(tr, tr.trimToWidth(name, nameMax), 5, 5, color(), true);
-		ctx.drawText(tr, hpText, width - 5 - tr.getWidth(hpText), 5, hpColor, true);
+		int nameMax = width - 10 - UiFont.hudWidth(hpText) - 4;
+		UiFont.hud(ctx, UiFont.hudTrim(name, nameMax), 5, 5, color(), true);
+		UiFont.hud(ctx, hpText, width - 5 - UiFont.hudWidth(hpText), 5, hpColor, true);
 
 		int barX = 5, barY = 18, barW = width - 10, barH = 6;
-		ctx.fill(barX, barY, barX + barW, barY + barH, 0xFF2A2A2A);
-		ctx.fill(barX, barY, barX + Math.round(barW * Math.min(1f, frac)), barY + barH, hpColor);
+		box(ctx, barX, barY, barW, barH, 0xFF2A2A2A);
+		box(ctx, barX, barY, Math.round(barW * Math.min(1f, frac)), barH, hpColor);
 		if (absorption > 0) {
 			int absW = Math.round(barW * Math.min(1f, absorption / max));
 			ctx.fill(barX, barY, barX + absW, barY + 2, 0xFFFFCC33);

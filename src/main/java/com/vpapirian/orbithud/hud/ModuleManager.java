@@ -26,6 +26,22 @@ public final class ModuleManager {
 		MODULES.add(new PotionModule());
 		MODULES.add(new TargetHealthModule());
 		MODULES.add(new BossBarModule());
+		// New in 1.1.0 (off by default so existing layouts don't change)
+		MODULES.add(new SprintStatusModule());
+		MODULES.add(new SpeedModule());
+		MODULES.add(new CompassModule());
+		MODULES.add(new ClockModule());
+		MODULES.add(new DayCounterModule());
+		MODULES.add(new BiomeModule());
+		MODULES.add(new ComboModule());
+		MODULES.add(new ReachModule());
+		MODULES.add(new ItemCounterModule());
+		MODULES.add(new TimerModule());
+	}
+
+	/** Puts one module back to its default position, colors, scale and options. */
+	public static void reset(HudModule m) {
+		m.copyFrom(m.createDefault());
 	}
 
 	@SuppressWarnings("unchecked")
