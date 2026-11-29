@@ -6,6 +6,8 @@
   "client": [
     "BossBarHudAccessor",
     "BossBarHudMixin",
+    "GameRendererMixin",
+    "LightmapTextureManagerMixin",
     "MouseMixin"
   ],
   "injectors": {

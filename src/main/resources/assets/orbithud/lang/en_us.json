@@ -1,4 +1,10 @@
 {
   "key.orbithud.menu": "Open Mod Menu",
+  "key.orbithud.zoom": "Zoom (hold)",
+  "key.orbithud.fullbright": "Toggle Fullbright",
+  "key.orbithud.toggle_sprint": "Toggle Sprint",
+  "key.orbithud.toggle_sneak": "Toggle Sneak",
+  "key.orbithud.timer": "Timer: Start / Pause",
+  "key.orbithud.timer_reset": "Timer: Reset",
   "category.orbithud": "Orbit HUD"
 }

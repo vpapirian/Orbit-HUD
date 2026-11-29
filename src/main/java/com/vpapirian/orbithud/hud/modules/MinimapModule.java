@@ -1,5 +1,6 @@
 package com.vpapirian.orbithud.hud.modules;
 
+import com.vpapirian.orbithud.render.UiFont;
 import com.vpapirian.orbithud.hud.HudModule;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.MapColor;
@@ -109,7 +110,7 @@ public class MinimapModule extends HudModule {
 
 		if (flag("Show compass")) {
 			String n = "N";
-			ctx.drawText(mc.textRenderer, n, 2 + (DISPLAY_SIZE - mc.textRenderer.getWidth(n)) / 2, 4, color(), true);
+			UiFont.hud(ctx, n, 2 + (DISPLAY_SIZE - UiFont.hudWidth(n)) / 2, 4, color(), true);
 		}
 	}
 }

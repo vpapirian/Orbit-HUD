@@ -1,0 +1,6 @@
+{
+  "providers": [
+    { "type": "space", "advances": { " ": 2.5 } },
+    { "type": "ttf", "file": "orbithud:inter_bold.ttf", "size": 8.5, "oversample": 6.0, "shift": [0, 0.5] }
+  ]
+}

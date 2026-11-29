@@ -1,5 +1,6 @@
 package com.vpapirian.orbithud.hud.modules;
 
+import com.vpapirian.orbithud.render.UiFont;
 import com.vpapirian.orbithud.hud.ColorUtil;
 import com.vpapirian.orbithud.hud.HudModule;
 import net.minecraft.client.gui.DrawContext;
@@ -31,7 +32,7 @@ public class ArmorModule extends HudModule {
 		}
 
 		int textWidth = 0;
-		for (ItemStack s : items) textWidth = Math.max(textWidth, mc.textRenderer.getWidth(label(s)));
+		for (ItemStack s : items) textWidth = Math.max(textWidth, UiFont.hudWidth(label(s)));
 		width = 22 + textWidth + 4;
 		height = Math.max(16, items.size() * 18 + 2);
 		drawBackground(ctx);
@@ -43,7 +44,7 @@ public class ArmorModule extends HudModule {
 			if (flag("Color durability") && s.isDamageable()) {
 				c = ColorUtil.health(1f - (float) s.getDamage() / s.getMaxDamage());
 			}
-			ctx.drawText(mc.textRenderer, label(s), 22, y + 4, c, true);
+			UiFont.hud(ctx, label(s), 22, y + 4, c, true);
 			y += 18;
 		}
 	}
