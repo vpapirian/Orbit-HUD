@@ -3,6 +3,7 @@ package com.vpapirian.orbithud;
 import com.vpapirian.orbithud.config.HudConfig;
 import com.vpapirian.orbithud.gui.HudEditorScreen;
 import com.vpapirian.orbithud.gui.ModMenuScreen;
+import com.vpapirian.orbithud.hud.CombatStats;
 import com.vpapirian.orbithud.hud.ModuleManager;
 import com.vpapirian.orbithud.hud.modules.TargetHealthModule;
 import net.fabricmc.api.ClientModInitializer;
@@ -38,6 +39,7 @@ public class OrbitHud implements ClientModInitializer {
 				InputUtil.Type.KEYSYM,
 				GLFW.GLFW_KEY_RIGHT_SHIFT,
 				"category.orbithud"));
+		Features.register();
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (menuKey.wasPressed()) {
@@ -45,6 +47,8 @@ public class OrbitHud implements ClientModInitializer {
 					client.setScreen(new ModMenuScreen());
 				}
 			}
+			Features.tick(client);
+			CombatStats.tick();
 			ModuleManager.tick();
 		});
 
@@ -53,12 +57,16 @@ public class OrbitHud implements ClientModInitializer {
 			if (mc.options.hudHidden || mc.player == null) return;
 			// The editor draws modules itself so they can be dragged.
 			if (mc.currentScreen instanceof HudEditorScreen) return;
+			if (Features.hideInF3 && mc.getDebugHud().shouldShowDebugHud()) return;
 			// Show placeholder data while the menu is open so color changes are visible live.
 			ModuleManager.render(context, mc.currentScreen instanceof ModMenuScreen);
 		});
 
 		AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-			if (world.isClient) TargetHealthModule.onAttack(entity);
+			if (world.isClient) {
+				TargetHealthModule.onAttack(entity);
+				CombatStats.onAttack(entity);
+			}
 			return ActionResult.PASS;
 		});
 

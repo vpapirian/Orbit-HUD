@@ -1,9 +1,11 @@
 package com.vpapirian.orbithud.hud.modules;
 
+import com.vpapirian.orbithud.render.Anim;
+import com.vpapirian.orbithud.render.Draw;
+import com.vpapirian.orbithud.render.UiFont;
 import com.vpapirian.orbithud.hud.ColorUtil;
 import com.vpapirian.orbithud.hud.CpsTracker;
 import com.vpapirian.orbithud.hud.HudModule;
-import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.option.GameOptions;
 import net.minecraft.client.option.KeyBinding;
@@ -54,35 +56,35 @@ public class KeystrokesModule extends HudModule {
 
 	/** Fills a key box and returns the color to draw its label in. */
 	private int box(DrawContext ctx, int x, int y, int w, int h, boolean pressed) {
-		int bg = pressed ? ColorUtil.withAlpha(color(), 0xD0) : backgroundColor;
-		ctx.fill(x, y, x + w, y + h, bg);
-		return pressed ? 0xFF111111 : color();
+		// Fade the key in and out instead of snapping, so presses look smooth.
+		float t = Anim.to("keys:" + x + ":" + y, pressed ? 1f : 0f, 22f);
+		int bg = Draw.lerpColor(backgroundColor, ColorUtil.withAlpha(color(), 0xD0), t);
+		box(ctx, x, y, w, h, bg);
+		return Draw.lerpColor(color(), 0xFF111111, t);
 	}
 
 	private void key(DrawContext ctx, KeyBinding binding, int x, int y, int w, int h) {
 		int fg = box(ctx, x, y, w, h, binding.isPressed());
 		String label = binding.getBoundKeyLocalizedText().getString().toUpperCase();
 		if (label.length() > 3) label = label.substring(0, 3);
-		TextRenderer tr = mc.textRenderer;
-		ctx.drawText(tr, label, x + (w - tr.getWidth(label)) / 2, y + (h - 8) / 2, fg, flag("Text shadow"));
+		UiFont.hud(ctx, label, x + (w - UiFont.hudWidth(label)) / 2, y + (h - 8) / 2, fg, flag("Text shadow"));
 	}
 
 	private void mouseKey(DrawContext ctx, String label, int cps, boolean pressed, int x, int y, int w) {
 		int fg = box(ctx, x, y, w, KEY, pressed);
-		TextRenderer tr = mc.textRenderer;
 		boolean shadow = flag("Text shadow");
 		if (!flag("Show CPS")) {
-			ctx.drawText(tr, label, x + (w - tr.getWidth(label)) / 2, y + 7, fg, shadow);
+			UiFont.hud(ctx, label, x + (w - UiFont.hudWidth(label)) / 2, y + 7, fg, shadow);
 			return;
 		}
-		ctx.drawText(tr, label, x + (w - tr.getWidth(label)) / 2, y + 3, fg, shadow);
+		UiFont.hud(ctx, label, x + (w - UiFont.hudWidth(label)) / 2, y + 3, fg, shadow);
 
 		String cpsText = cps + " CPS";
 		var m = ctx.getMatrices();
 		m.push();
 		m.translate(x + w / 2f, y + 13, 0);
 		m.scale(0.75f, 0.75f, 1f);
-		ctx.drawText(tr, cpsText, -tr.getWidth(cpsText) / 2, 0, fg, shadow);
+		UiFont.hud(ctx, cpsText, -UiFont.hudWidth(cpsText) / 2, 0, fg, shadow);
 		m.pop();
 	}
 }
